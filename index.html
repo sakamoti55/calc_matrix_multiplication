@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="author" content="株式会社ICS"/>
+  <meta name="google" content="notranslate"/>
+  <title>WebGPU Matrix Multiplication | ICS</title>
+  <script type="module" src="script.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: white;
+      overflow-x: hidden;
+      font-family: sans-serif;
+    }
+
+    div#contents {
+      background-color: rgb(231, 231, 231);
+      padding: 20px;
+      display: none
+    }
+
+    #notSupportedDescription {
+      display: none;
+      padding: 20px;
+      background-color: #ffebee;
+      color: #c62828;
+      border: 1px solid #e57373;
+      border-radius: 4px;
+      margin: 20px;
+    }
+
+    .control-panel {
+      background-color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 10px;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-weight: bold;
+      min-width: 120px;
+    }
+
+    select, button {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      min-width: 120px;
+    }
+
+    button:hover {
+      background-color: #1976D2;
+    }
+
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    #log {
+      background-color: white;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      min-height: 200px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      border: 1px solid #ddd;
+    }
+
+    .performance-summary {
+      background-color: #e3f2fd;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+      border-left: 4px solid #2196F3;
+    }
+
+    .warning {
+      background-color: #fff3e0;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+      border-left: 4px solid #ff9800;
+      color: #e65100;
+    }
+  </style>
+</head>
+
+<body>
+<div id="container">
+  <p id="notSupportedDescription">※このデモはWebGPUで作成しています。<a href="https://caniuse.com/#feat=webgpu" target="_blank">WebGPUに対応したブラウザ</a>でご覧ください。
+  </p>
+  <div id="contents">
+    <h1>WebGPUのコンピュートシェーダーを使用した行列掛け算の実行デモ</h1>
+    <p>選択したサイズの行列をCPUとGPUでそれぞれ掛け算し、実行時間を比較します。</p>
+    
+    <div class="control-panel">
+      <div class="control-row">
+        <label for="matrixSizeSelect">行列サイズ：</label>
+        <select id="matrixSizeSelect"></select>
+      </div>
+      <div class="control-row">
+        <label for="skipCpuCheck">計算オプション：</label>
+        <label style="font-weight: normal; min-width: auto;">
+          <input type="checkbox" id="skipCpuCheck" style="margin-right: 8px;">
+          CPU計算をスキップ（GPU計算のみ実行）
+        </label>
+      </div>
+      <div class="control-row">
+        <label for="computeButton"></label>
+        <button id="computeButton">計算実行</button>
+      </div>
+    </div>
+
+    <div id="log"></div>
+  </div>
+</div>
+</body>
+
+</html>
